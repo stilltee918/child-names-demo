@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>儿童识字小报生成器</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">儿童识字小报生成器</h1>
+            <button class="settings-btn" id="settingsBtn">
+                <span class="icon">⚙️</span> 设置
+            </button>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="main">
+        <div class="container">
+            <!-- 输入表单 -->
+            <section class="input-section">
+                <h2>创建识字小报</h2>
+                <form id="newspaperForm">
+                    <div class="form-group">
+                        <label for="theme">主题/场景</label>
+                        <input type="text" id="theme" name="theme"
+                               placeholder="例如：超市、医院、公园、学校" required>
+                        <small class="hint">请输入一个适合6-10岁儿童认知的场景</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="title">小报标题</label>
+                        <input type="text" id="title" name="title"
+                               placeholder="例如：《走进超市》《快乐医院》" required>
+                    </div>
+
+                    <button type="submit" class="generate-btn" id="generateBtn">
+                        <span class="text">生成小报</span>
+                        <span class="loading" style="display: none;">生成中...</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- 词汇预览区 -->
+            <section class="vocabulary-section" id="vocabularySection" style="display: none;">
+                <h3>相关词汇预览</h3>
+                <div class="vocabulary-list" id="vocabularyList"></div>
+            </section>
+
+            <!-- 生成进度 -->
+            <section class="progress-section" id="progressSection" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="progress-text" id="progressText">正在生成图片...</p>
+            </section>
+
+            <!-- 结果展示区 -->
+            <section class="result-section" id="resultSection" style="display: none;">
+                <h3>生成结果</h3>
+                <div class="result-image-container">
+                    <img id="resultImage" alt="生成的识字小报">
+                    <div class="image-actions">
+                        <button class="download-btn" id="downloadBtn">
+                            <span class="icon">⬇️</span> 下载图片
+                        </button>
+                        <button class="regenerate-btn" id="regenerateBtn">
+                            <span class="icon">🔄</span> 重新生成
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 设置弹窗 -->
+    <div class="modal" id="settingsModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>设置</h3>
+                <button class="close-btn" id="closeSettingsBtn">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="apiKey">Nano Banana Pro API 密钥</label>
+                    <input type="password" id="apiKey" placeholder="请输入您的 API 密钥">
+                    <small class="hint">
+                        您可以在 <a href="https://kie.ai/api-key" target="_blank">这里</a> 获取 API 密钥
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="resolution">图片分辨率</label>
+                    <select id="resolution">
+                        <option value="1K">1K (推荐)</option>
+                        <option value="2K">2K</option>
+                        <option value="4K">4K</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="aspectRatio">图片比例</label>
+                    <select id="aspectRatio">
+                        <option value="3:4">3:4 (竖版A4)</option>
+                        <option value="2:3">2:3</option>
+                        <option value="4:5">4:5</option>
+                        <option value="1:1">1:1</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="outputFormat">输出格式</label>
+                    <select id="outputFormat">
+                        <option value="png">PNG</option>
+                        <option value="jpg">JPG</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="enhanceText">文字清晰度增强</label>
+                    <select id="enhanceText">
+                        <option value="true">开启（推荐，汉字更清晰）</option>
+                        <option value="false">关闭</option>
+                    </select>
+                    <small class="hint">开启后会对汉字清晰度进行优化，但可能影响生成速度</small>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="save-btn" id="saveSettingsBtn">保存设置</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 加载提示 -->
+    <div class="toast" id="toast"></div>
+
+    <!-- JavaScript 文件 -->
+    <script src="js/vocabulary.js"></script>
+    <script src="js/promptBuilder.js"></script>
+    <script src="js/nanoBananaAPI.js"></script>
+    <script src="js/downloadHelper.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
